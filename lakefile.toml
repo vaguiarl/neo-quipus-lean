@@ -1,0 +1,6 @@
+name = "quipu_book"
+version = "0.1.0"
+defaultTargets = ["Quipu"]
+
+[[lean_lib]]
+name = "Quipu"

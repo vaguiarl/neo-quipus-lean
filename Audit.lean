@@ -1,0 +1,42 @@
+import Quipu
+
+open Quipu
+#print axioms tie_test
+#print axioms close_twice
+#print axioms least_extension
+#print axioms compatible
+#print axioms overlay_assoc
+#print axioms indispensable
+#print axioms covers_generate
+#print axioms splice_exact
+#print axioms hide_exact
+#print axioms Plates.chain_answer
+#print axioms Plates.fork_silent
+#print axioms Plates.plate_splice
+#print axioms Plates.surviving_tie
+#print axioms Plates.premature_hiding
+#print axioms project_after_join
+#print axioms lost_link
+#print axioms common_answer
+#print axioms LastSeat.two_suffice
+#print axioms LastSeat.one_insufficient
+#print axioms LastSeat.fixed_iff
+#print axioms LastSeat.three_suffice
+#print axioms LastSeat.three_needed
+#print axioms Boundary.continuation_iff
+#print axioms Boundary.trace_iff
+#print axioms Boundary.trace_exact
+#print axioms Boundary.canonical
+#print axioms Archive.threshold
+#print axioms Archive.budget_iff
+#print axioms Provenance.future_iff
+#print axioms Provenance.read_path
+#print axioms Provenance.path_threshold
+#print axioms Reading.join_assoc
+#print axioms Reading.join_symm
+#print axioms Reading.join_twice
+#print axioms Reading.nested
+#print axioms Reading.push
+#print axioms Reading.observer_iff
+#print axioms NeoQuipu.loss_mono
+#print axioms NeoQuipu.substitute_iff
