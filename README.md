@@ -19,26 +19,58 @@ The proof is [`premature_hiding`](Quipu/Plates.lean).
 ## The book and its proofs
 
 [Neo Quipus: A Calculus of Evidence and Decisions](https://www.alphaxiv.org/abs/2612.neo-quipus-evidence-decisions)
-is the companion book. Parts IV-VI ask whether a hidden intermediary can
-be recovered uniquely. Use the root project for Parts I-V and the separate
-[compactness project](compact/) for Part VI. The two projects share the
-same Lean source for Part V.
+is the companion book. Use the root project for Parts I-V and VII-IX
+and the separate [compactness project](compact/) for Part VI. The two
+projects share the same Lean source for Part V.
 
-## Parts I-V: finite records
+## Parts I-V and VII-IX: finite records
 
 From this directory, use Lean 4.33.1 (pinned) and Python 3.10 or later:
 
     lake build
-    lake env lean Audit.lean
+    lake env lean -DwarningAsError=true Audit.lean
     lake env lean --run Export.lean
     python3 -B check_research.py
     python3 -B experiments/unique/check.py
+    python3 -B experiments/complexity/test_solver.py
+    python3 -B experiments/complexity/test_embedding.py
+    python3 -B experiments/attention/test_cuts.py
 
 No Mathlib, network data, matching project, or private checkout is required.
 The exporter writes the comparison knots used in the book to
-`build/plates.tex`. [Audit.lean](Audit.lean) lists the 93 statements whose
+`build/plates.tex`. [Audit.lean](Audit.lean) lists the 140 statements whose
 axiom dependencies are displayed. The Python checks are finite examples,
 separate from the proofs.
+
+## Three uses of a cut
+
+- **Part VII, pp. 69-77.** Which hidden columns can have a unique reading?
+  [Compression](Quipu/Compression.lean) prunes disputed columns.
+  [Uniform](Quipu/Uniform.lean), [Embedding](Quipu/Embedding.lean) and
+  [SingleRule](Quipu/SingleRule.lean) check the graph encoding. The book
+  gives the complexity arguments and distinguishes compact from listed input.
+- **Part VIII, pp. 78-81.** Which pairwise questions must we ask before
+  learning which options remain? [RevealedChoice](Quipu/RevealedChoice.lean)
+  and [ChoiceMenus](Quipu/ChoiceMenus.lean) characterize the least fixed
+  questionnaire. [ProtectedCut](Quipu/ProtectedCut.lean) tests whether a
+  pair matters. [AttentionPath](Quipu/AttentionPath.lean) checks the
+  local inferences along a line.
+- **Part IX, pp. 82-87.** Which baskets must we price? Import
+  [CycleScreen](Quipu/CycleScreen.lean) to use the return-path test on
+  arbitrary relations. [AfriatScreen](Quipu/AfriatScreen.lean) specializes
+  it to grouped goods and rational thresholds. In
+  [AfriatCertificate](Quipu/AfriatCertificate.lean), `common_certificate`
+  proves that one set of utility levels and positive multipliers works
+  for all completions above the retained lower bills at fixed outlays.
+
+For the [Part IX numerical illustration](experiments/afriat/README.md),
+install NumPy and SciPy, then run:
+
+    python3 -B experiments/afriat/test_screen.py
+    python3 -B experiments/afriat/benchmark.py --n 1024 --repeats 6
+
+The checks use synthetic panels and an independent exact cycle test.
+The Lean results concern the mathematical operations, not Python runtimes.
 
 ## Part VI: arbitrary alphabets
 

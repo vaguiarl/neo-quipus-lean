@@ -125,7 +125,7 @@ private theorem smallSub {X : Type} (fin : Small X) (p : X → Prop) :
   rintro ⟨x,h⟩
   exact List.mem_filterMap.mpr ⟨x, all x, by simp [h]⟩
 
-private theorem smallMaps (fin : Small I) (alphabet : Small D) [Nonempty D] :
+theorem smallMaps (fin : Small I) (alphabet : Small D) [Nonempty D] :
     Small (I → D) := by
   classical
   obtain ⟨xs, all⟩ := fin
@@ -157,7 +157,7 @@ private theorem smallMaps (fin : Small I) (alphabet : Small D) [Nonempty D] :
 abbrev Rows (R : Rel D n) := {x // R x}
 def ports (R : Rel D n) (j : Fin n) (r : Rows R) := r.val j
 
-private theorem smallRows (fin : Small D) [Nonempty D] (R : Rel D n) :
+theorem smallRows (fin : Small D) [Nonempty D] (R : Rel D n) :
     Small (Rows R) :=
   smallSub (smallMaps ⟨List.finRange n, fun i => by simp⟩ fin) R
 

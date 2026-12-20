@@ -6,3 +6,8 @@ import Quipu.Reading
 import Quipu.Object
 import Quipu.ReferenceComposition
 import Quipu.Peeling
+import Quipu.Compression
+import Quipu.SingleRule
+import Quipu.ProtectedCut
+import Quipu.AttentionPath
+import Quipu.AfriatCertificate
