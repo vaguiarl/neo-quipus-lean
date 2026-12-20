@@ -1,0 +1,21 @@
+name = "quipu_compact"
+defaultTargets = ["Bridge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Quipu"
+srcDir = ".."
+roots = ["Quipu.Ancestors", "Quipu.Reading", "Quipu.Reference", "Quipu.Peeling"]
+leanOptions = { linter.deprecated = false }
+
+[[lean_lib]]
+name = "MathEconLib"
+roots = ["MathEconLib.ForMathlib.LogicalCompactness"]
+
+[[lean_lib]]
+name = "Bridge"
+roots = ["Local", "Compact", "Successor"]

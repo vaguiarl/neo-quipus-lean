@@ -16,7 +16,15 @@ from separate sessions, combining the sessions **before** hiding Art
 preserves Film over Jazz. Hiding Art inside each session first loses it.
 The proof is [`premature_hiding`](Quipu/Plates.lean).
 
-## Verification package
+## The book and its proofs
+
+[Neo Quipus: A Calculus of Evidence and Decisions](https://www.alphaxiv.org/abs/2612.neo-quipus-evidence-decisions)
+is the companion book. Parts IV-VI ask whether a hidden intermediary can
+be recovered uniquely. Use the root project for Parts I-V and the separate
+[compactness project](compact/) for Part VI. The two projects share the
+same Lean source for Part V.
+
+## Parts I-V: finite records
 
 From this directory, use Lean 4.33.1 (pinned) and Python 3.10 or later:
 
@@ -24,12 +32,42 @@ From this directory, use Lean 4.33.1 (pinned) and Python 3.10 or later:
     lake env lean Audit.lean
     lake env lean --run Export.lean
     python3 -B check_research.py
+    python3 -B experiments/unique/check.py
 
 No Mathlib, network data, matching project, or private checkout is required.
 The exporter writes the comparison knots used in the book to
-`build/plates.tex`. [Audit.lean](Audit.lean) lists the 39 statements whose
+`build/plates.tex`. [Audit.lean](Audit.lean) lists the 93 statements whose
 axiom dependencies are displayed. The Python checks are finite examples,
 separate from the proofs.
+
+## Part VI: arbitrary alphabets
+
+Run these commands from the repository root, in order. The subproject
+pins Lean and mathlib 4.35.0. Its first build needs network access to
+fetch dependencies.
+
+    cd compact
+    lake exe cache get
+    lake build
+
+The compactness proof takes limits of binary answers to finite panels,
+not of labels. A line and a ray with the same successor rule show why
+testing only ordinary transformations misses a failure of definability.
+The build prints axiom reports for nine statements.
+
+| Book | Result | Lean source |
+| --- | --- | --- |
+| Part IV, pp. 51-56 | Reference composition and minimal supports | [ReferenceComposition](Quipu/ReferenceComposition.lean) |
+| Theorems 19-20, Proposition 21 | Equalizer test, depth and reverse inclusion | [Peeling](Quipu/Peeling.lean) |
+| Theorem 22 | Finite forcing lists reconstruct finite diagrams | [Local](compact/Local.lean) |
+| Theorem 23 | Compact preservation, duality and finite agreement | [Compact](compact/Compact.lean) |
+| Proposition 24 | The successor counterexample | [Successor](compact/Successor.lean) |
+
+The preservation question is from [Lagerkvist and Nordh, MFCS 2019, section 5](https://arxiv.org/pdf/1906.07031#page=17).
+The [logical compactness module](compact/MathEconLib/ForMathlib/LogicalCompactness.lean)
+comes from the MathEconLib infinite-Afriat contribution at commit
+`8491d8cf900e191b7189d47b270a243dd7ac9b50`. It implements the finite-local
+compactness argument used by [Gonczarowski, Kominers and Shorrer](https://doi.org/10.3982/TE5878).
 
 ## From the diagrams to the proofs
 
@@ -47,5 +85,7 @@ from the cited Revealed History manuscript. The matching application takes
 the settlement target from the joint paper with Dian Hong. Neither companion
 paper, its data nor its formal development is part of this package.
 
-The MIT license accompanies the code. See the proof guide in the book for
+The code is under the [MIT license](LICENSE), except for the unmodified
+MathEconLib module distributed under [Apache 2.0](compact/LICENSE-MathEconLib).
+See the proof guide in the book for
 the distinction between checked statements, written arguments and examples.

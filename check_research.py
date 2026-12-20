@@ -87,6 +87,57 @@ def archives():
     print("Four-source example:", costs)
 
 
+def reference_composition():
+    """One endpoint pair, two middle addresses, all two-source antichains."""
+    archives = tuple(subsets("ab"))
+
+    def trim(family):
+        sets = set(family)
+        return frozenset(a for a in sets if not any(b < a for b in sets))
+
+    def live(family, e):
+        return any(a <= e for a in family)
+
+    def check(left, right, survivors):
+        pairs = tuple(zip(left, right, strict=True))
+        routes = trim(a | b for l, r in pairs for a in l for b in r)
+        mixed = [a | b for l in left for r in right for a in l for b in r]
+        blocks = trim(frozenset().union(*chosen) for chosen in
+                      product(*(l | r for l, r in pairs)))
+        for e in survivors:
+            yes = any(live(l, e) and live(r, e) for l, r in pairs)
+            no = all(live(l, e) or live(r, e) for l, r in pairs)
+            assert yes == live(routes, e)
+            assert no == live(blocks, e)
+            assert live(mixed, e) == (any(live(l, e) for l in left)
+                                      and any(live(r, e) for r in right))
+        failures = [e for e in survivors if live(mixed, e) and not live(routes, e)]
+        assert bool(failures) == any(not live(routes, e) for e in mixed)
+        assert not failures or any(e in mixed for e in failures)
+        return routes, trim(mixed), failures
+
+    families = {trim(f) for f in subsets(archives)}
+    assert len(families) == 6
+    total = unsafe = 0
+    for cells in product(families, repeat=4):
+        _, _, failures = check(cells[:2], cells[2:], archives)
+        total += 1
+        unsafe += bool(failures)
+    print("Reference tables:", total, "unsafe early projections:", unsafe)
+
+    def one(name):
+        return frozenset([frozenset(name)])
+
+    a, b, c = map(one, "abc")
+    routes, mixed, failures = check((a, c), (c, b), tuple(subsets("abc")))
+    assert routes == one("ac") | one("bc")
+    assert mixed == c | one("ab")
+    assert set(failures) == {frozenset("ab"), frozenset("c")}
+    # A third intermediate can repair both crossed bundles without new sources.
+    assert not check((a, c, a | c), (c, b, b | c), tuple(subsets("abc")))[2]
+
+
 if __name__ == "__main__":
     visible_diagrams()
     archives()
+    reference_composition()
